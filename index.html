@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0A0A0A" />
+
+  <!-- =========================================================
+       SEO & SOCIAL METADATA
+       Replace og:url and og:image with your live domain once deployed.
+       ========================================================= -->
+  <title>ROUVXI | Cinematic Product Ad Reels</title>
+  <meta
+    name="description"
+    content="ROUVXI creates cinematic, AI-assisted product ad reels that make your brand impossible to scroll past. Built for Instagram, Facebook, TikTok, and web."
+  />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ROUVXI | Cinematic Product Ad Reels" />
+  <meta
+    property="og:description"
+    content="One product photo. One cinematic reel. Pay only when you're satisfied."
+  />
+  <meta property="og:image" content="./assets/logo.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ROUVXI | Cinematic Product Ad Reels" />
+  <meta
+    name="twitter:description"
+    content="Cinematic, AI-assisted product ad reels directed for modern brands."
+  />
+  <meta name="twitter:image" content="./assets/logo.png" />
+
+  <!-- =========================================================
+       REPLACE LOGO / FAVICON:
+       Keep your logo file at /assets/logo.png
+       ========================================================= -->
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
+  <link rel="apple-touch-icon" href="./assets/logo.png" />
+
+  <!-- Typography: Cormorant Garamond (editorial serif) & Inter (clean sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="is-loading">
+  <!-- Subtle Atmospheric Overlays (film grain, vignette, floating gold dust) -->
+  <canvas id="gold-dust-canvas" class="gold-dust-canvas" aria-hidden="true"></canvas>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="vignette-overlay" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       PRELOADER (~1.5s)
+       Logo fades in with a gold light sweep, then lifts into hero.
+       ========================================================= -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__logo-wrap">
+        <!-- REPLACE LOGO: /assets/logo.png -->
+        <img
+          src="./assets/logo.png"
+          alt="ROUVXI"
+          class="preloader__logo"
+          width="512"
+          height="512"
+        />
+        <span class="preloader__sweep" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MINIMAL NAVIGATION BAR
+       Hides on scroll down, reappears on scroll up.
+       ========================================================= -->
+  <header id="site-header" class="site-header">
+    <nav class="site-nav container" aria-label="Primary navigation">
+      <a href="#hero" class="site-nav__brand" aria-label="ROUVXI home" data-scroll-to="#hero">
+        <!-- REPLACE LOGO: /assets/logo.png -->
+        <img
+          src="./assets/logo.png"
+          alt="ROUVXI logo"
+          class="site-nav__logo"
+          width="512"
+          height="512"
+        />
+      </a>
+      <a href="#contact" class="site-nav__link link-underline" data-scroll-to="#contact">
+        Contact
+      </a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- =========================================================
+         1. HERO (100vh)
+         ========================================================= -->
+    <section id="hero" class="hero" aria-label="ROUVXI introduction">
+      <div class="hero__media" aria-hidden="true">
+        <!--
+          REPLACE HERO VIDEO:
+          Uses the first 4 seconds of the perfume film (droplet falling into black water),
+          slow-looped in main.js at 35% opacity under a dark gradient overlay.
+          You may also swap src to a dedicated trimmed 4s clip (e.g. ./assets/hero-loop.mp4).
+        -->
+        <video
+          id="hero-video"
+          class="hero__video js-viewport-video"
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster="./assets/the-man-company-poster.jpg"
+          data-hero-loop-end="4"
+          aria-hidden="true"
+        >
+          <source src="./assets/the-man-company-film.mp4" type="video/mp4" />
+        </video>
+        <div class="hero__scrim"></div>
+      </div>
+
+      <div class="hero__content container">
+        <div class="hero__logo-stage">
+          <!-- 2nd PNG lockup: ROUVXI Cinematic Product Advertising Studio -->
+          <img
+            src="./assets/logo-studio.png"
+            alt="ROUVXI — Cinematic Product Advertising Studio"
+            class="hero__logo hero__logo--studio"
+            width="1024"
+            height="341"
+          />
+        </div>
+
+        <h1 class="hero__title">
+          <span class="reveal-line-mask">
+            <span class="reveal-line hero-reveal-line">Your product.</span>
+          </span>
+          <span class="reveal-line-mask">
+            <span class="reveal-line hero-reveal-line">In cinematic motion.</span>
+          </span>
+        </h1>
+
+        <p class="hero__subtitle hero-fade">
+          ROUVXI creates cinematic ad reels that make your brand impossible to scroll past.
+        </p>
+
+        <div class="hero__actions hero-fade">
+          <a
+            href="#sample-feastables"
+            class="btn btn--gold"
+            data-scroll-to="#sample-feastables"
+          >
+            <span class="btn__text">Watch sample reels</span>
+            <span class="btn__shimmer" aria-hidden="true"></span>
+          </a>
+          <a
+            href="#contact"
+            class="btn btn--outline"
+            data-scroll-to="#contact"
+          >
+            <span class="btn__text">Create your reel</span>
+            <span class="btn__shimmer" aria-hidden="true"></span>
+          </a>
+        </div>
+      </div>
+
+      <a
+        href="#what-we-do"
+        class="scroll-cue"
+        aria-label="Scroll to explore ROUVXI"
+        data-scroll-to="#what-we-do"
+      >
+        <span class="scroll-cue__label">Scroll</span>
+        <span class="scroll-cue__line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- =========================================================
+         2. WHAT WE DO
+         ========================================================= -->
+    <section id="what-we-do" class="section section--black what-we-do">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow js-fade-up">WHAT WE DO</p>
+          <h2 class="section-title js-word-reveal">
+            One product photo. One cinematic reel.
+          </h2>
+          <p class="section-lead js-fade-up">
+            Send us a clean photo of your product. We turn it into a premium, scroll-stopping ad reel
+            built for Instagram, Facebook and TikTok, using AI-assisted visuals directed by us.
+          </p>
+        </div>
+
+        <div class="pillars-grid" role="list">
+          <article class="pillar-card js-card-stagger" role="listitem">
+            <span class="pillar-card__index" aria-hidden="true">01</span>
+            <h3 class="pillar-card__title">Cinematic Reels</h3>
+            <p class="pillar-card__body">
+              Premium lighting, motion and mood for your product.
+            </p>
+          </article>
+
+          <article class="pillar-card js-card-stagger" role="listitem">
+            <span class="pillar-card__index" aria-hidden="true">02</span>
+            <h3 class="pillar-card__title">Made for Social</h3>
+            <p class="pillar-card__body">
+              Vertical 9:16 for Reels, Shorts and TikTok, and widescreen for web and ads.
+            </p>
+          </article>
+
+          <article class="pillar-card js-card-stagger" role="listitem">
+            <span class="pillar-card__index" aria-hidden="true">03</span>
+            <h3 class="pillar-card__title">Fast Turnaround</h3>
+            <!-- ===================================================
+                 REPLACE TURNAROUND TIME:
+                 Edit the timeframe inside the <span> below.
+                 =================================================== -->
+            <p class="pillar-card__body">
+              First preview in <span class="text-gold-accent" id="turnaround-time">2–3 days</span>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. THE PROMISE
+         ========================================================= -->
+    <section id="promise" class="section section--charcoal promise">
+      <div class="container promise__container">
+        <p class="eyebrow js-fade-up">OUR GUARANTEE</p>
+        <h2 class="promise__headline js-promise-headline">
+          Pay only when you're satisfied.
+        </h2>
+        <p class="promise__subtext js-fade-up">
+          See your reel before you pay. If it's not right, tell us and we'll refine it.
+          You only pay once you're happy with the result.
+        </p>
+
+        <ul class="trust-points">
+          <li class="trust-point js-card-stagger">
+            <span class="trust-point__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z" />
+                <circle cx="12" cy="12" r="2.75" />
+              </svg>
+            </span>
+            <span class="trust-point__label">Preview before payment</span>
+          </li>
+
+          <li class="trust-point js-card-stagger">
+            <span class="trust-point__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 0 1 15.36-6.36L21 8" />
+                <path d="M21 3v5h-5" />
+                <path d="M21 12a9 9 0 0 1-15.36 6.36L3 16" />
+                <path d="M3 21v-5h5" />
+              </svg>
+            </span>
+            <span class="trust-point__label">Revisions included</span>
+          </li>
+
+          <li class="trust-point js-card-stagger">
+            <span class="trust-point__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.5 19 6v6c0 4.6-3 8.1-7 9.5-4-1.4-7-4.9-7-9.5V6l7-3.5z" />
+                <path d="m9.2 12.2 2 2 3.8-4.2" />
+              </svg>
+            </span>
+            <span class="trust-point__label">Your product, accurately shown</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. SAMPLE REEL 01: FEASTABLES (Pinned vertical showcase)
+         ========================================================= -->
+    <section
+      id="sample-feastables"
+      class="section section--black showcase showcase--vertical"
+      aria-labelledby="feastables-title"
+    >
+      <div class="container showcase__grid">
+        <div class="showcase__copy">
+          <div class="reveal-line-mask">
+            <p class="eyebrow js-slide-left-line">SAMPLE REEL 01 / VERTICAL</p>
+          </div>
+          <div class="reveal-line-mask">
+            <h2 id="feastables-title" class="showcase__title js-slide-left-line">
+              Feastables
+            </h2>
+          </div>
+          <div class="reveal-line-mask">
+            <p class="showcase__description js-slide-left-line">
+              A concept reel for a peanut-butter chocolate bar: peanuts, molten peanut butter,
+              an explosive unwrap and a slow, glossy pull. Made for Reels and TikTok.
+            </p>
+          </div>
+          <div class="showcase__cta-wrap js-slide-left-line">
+            <a href="#contact" class="btn btn--outline" data-scroll-to="#contact">
+              <span class="btn__text">Create your own video like this</span>
+              <span class="btn__shimmer" aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="showcase__stage">
+          <div class="phone-glow" aria-hidden="true"></div>
+
+          <div class="phone-frame js-phone-frame">
+            <div class="phone-frame__bezel">
+              <span class="phone-frame__speaker" aria-hidden="true"></span>
+
+              <div class="phone-frame__screen">
+                <!-- ===============================================
+                     REPLACE SAMPLE REEL 01 VIDEO & POSTER:
+                     - ./assets/feastables-reel.mp4 (9:16, 720x1280, ~15s, 3-5MB)
+                     - ./assets/feastables-poster.jpg (720x1280)
+                     =============================================== -->
+                <video
+                  id="video-feastables"
+                  class="showcase-video js-viewport-video"
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  poster="./assets/feastables-poster.jpg"
+                  aria-label="Feastables vertical concept ad reel by ROUVXI"
+                >
+                  <source src="./assets/feastables-reel.mp4" type="video/mp4" />
+                  Your browser does not support HTML5 video.
+                </video>
+
+                <button
+                  type="button"
+                  class="sound-toggle"
+                  data-video-target="video-feastables"
+                  aria-pressed="false"
+                  aria-label="Turn sound on for Feastables reel"
+                >
+                  <span class="sound-toggle__icon sound-toggle__icon--muted" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M11 5 6 9H3v6h3l5 4V5z" />
+                      <line x1="22" y1="9" x2="16" y2="15" />
+                      <line x1="16" y1="9" x2="22" y2="15" />
+                    </svg>
+                  </span>
+                  <span class="sound-toggle__icon sound-toggle__icon--unmuted" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M11 5 6 9H3v6h3l5 4V5z" />
+                      <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+                      <path d="M18.8 5.5a9.5 9.5 0 0 1 0 13" />
+                    </svg>
+                  </span>
+                  <span class="sound-toggle__label">Sound off</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. SAMPLE REEL 02: THE MAN COMPANY (Pinned widescreen cinema)
+         NOTE: Burned-in text ("LEMON - CARDAMOM") sits in lower-left.
+         All editorial copy stays strictly outside the video frame.
+         ========================================================= -->
+    <section
+      id="sample-the-man-company"
+      class="section section--charcoal showcase showcase--widescreen"
+      aria-labelledby="tmc-title"
+    >
+      <div class="container widescreen-layout">
+        <!-- Editorial Header strictly ABOVE the 16:9 frame -->
+        <div class="widescreen-layout__header">
+          <div class="widescreen-layout__meta">
+            <p class="eyebrow js-fade-up">SAMPLE REEL 02 / WIDESCREEN</p>
+            <h2 id="tmc-title" class="showcase__title js-word-reveal">
+              The Man Company
+            </h2>
+          </div>
+          <p class="showcase__description widescreen-layout__desc js-fade-up">
+            A dark, moody concept film for a fragrance: water, citrus and lavender,
+            lit like a luxury perfume commercial.
+          </p>
+        </div>
+
+        <!-- Expanding Cinema Frame (never has text overlaid in lower-left) -->
+        <div class="cinema-stage">
+          <div class="cinema-frame js-cinema-frame">
+            <div class="cinema-letterbox cinema-letterbox--top" aria-hidden="true"></div>
+
+            <div class="cinema-frame__viewport">
+              <!-- ===============================================
+                   REPLACE SAMPLE REEL 02 VIDEO & POSTER:
+                   - ./assets/the-man-company-film.mp4 (16:9, 1280x720, ~15s, 3-5MB)
+                   - ./assets/the-man-company-poster.jpg (1280x720)
+                   =============================================== -->
+              <video
+                id="video-tmc"
+                class="showcase-video js-viewport-video"
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                poster="./assets/the-man-company-poster.jpg"
+                aria-label="The Man Company widescreen concept commercial by ROUVXI"
+              >
+                <source src="./assets/the-man-company-film.mp4" type="video/mp4" />
+                Your browser does not support HTML5 video.
+              </video>
+
+              <!-- Placed in top-right, away from lower-left burned-in text -->
+              <button
+                type="button"
+                class="sound-toggle sound-toggle--top-right"
+                data-video-target="video-tmc"
+                aria-pressed="false"
+                aria-label="Turn sound on for The Man Company film"
+              >
+                <span class="sound-toggle__icon sound-toggle__icon--muted" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 5 6 9H3v6h3l5 4V5z" />
+                    <line x1="22" y1="9" x2="16" y2="15" />
+                    <line x1="16" y1="9" x2="22" y2="15" />
+                  </svg>
+                </span>
+                <span class="sound-toggle__icon sound-toggle__icon--unmuted" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 5 6 9H3v6h3l5 4V5z" />
+                    <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+                    <path d="M18.8 5.5a9.5 9.5 0 0 1 0 13" />
+                  </svg>
+                </span>
+                <span class="sound-toggle__label">Sound off</span>
+              </button>
+            </div>
+
+            <div class="cinema-letterbox cinema-letterbox--bottom" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- CTA strictly BELOW the 16:9 frame -->
+        <div class="widescreen-layout__footer js-fade-up">
+          <a href="#contact" class="btn btn--outline" data-scroll-to="#contact">
+            <span class="btn__text">Create your own video like this</span>
+            <span class="btn__shimmer" aria-hidden="true"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. HOW IT WORKS
+         ========================================================= -->
+    <section id="how-it-works" class="section section--black process">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow js-fade-up">THE PROCESS</p>
+          <h2 class="section-title js-word-reveal">How it works.</h2>
+        </div>
+
+        <div class="process-track">
+          <!-- Animated Gold Line -->
+          <div class="process-track__rail" aria-hidden="true">
+            <div class="process-track__fill js-process-line"></div>
+          </div>
+
+          <ol class="process-steps">
+            <li class="process-step js-card-stagger">
+              <div class="process-step__marker" aria-hidden="true">
+                <span class="process-step__dot"></span>
+                <span class="process-step__num">01</span>
+              </div>
+              <h3 class="process-step__title">Send your product photo</h3>
+              <p class="process-step__body">
+                A clean, high-quality photo is all we need.
+              </p>
+            </li>
+
+            <li class="process-step js-card-stagger">
+              <div class="process-step__marker" aria-hidden="true">
+                <span class="process-step__dot"></span>
+                <span class="process-step__num">02</span>
+              </div>
+              <h3 class="process-step__title">We create your reel</h3>
+              <p class="process-step__body">
+                Cinematic visuals, motion and polish.
+              </p>
+            </li>
+
+            <li class="process-step js-card-stagger">
+              <div class="process-step__marker" aria-hidden="true">
+                <span class="process-step__dot"></span>
+                <span class="process-step__num">03</span>
+              </div>
+              <h3 class="process-step__title">Review, refine, pay</h3>
+              <p class="process-step__body">
+                Approve it, or ask for changes. Pay when you're satisfied.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. CONTACT US
+         ========================================================= -->
+    <section id="contact" class="section section--charcoal contact">
+      <div class="container contact__container">
+        <p class="eyebrow js-fade-up">START A PROJECT</p>
+        <h2 class="contact__headline js-word-reveal">Let's create your reel.</h2>
+        <p class="contact__subtext js-fade-up">
+          Tell us about your product and we'll send you a plan.
+        </p>
+
+        <div class="contact__actions js-fade-up">
+          <!-- ===================================================
+               REPLACE CONTACT EMAIL / INSTAGRAM:
+               Update the mailto href and Instagram URL inside #contact-options.
+               =================================================== -->
+          <button
+            type="button"
+            id="contact-toggle-btn"
+            class="btn btn--gold btn--large"
+            aria-expanded="false"
+            aria-controls="contact-options"
+          >
+            <span class="btn__text">Contact us</span>
+            <span class="btn__shimmer" aria-hidden="true"></span>
+          </button>
+
+          <div
+            id="contact-options"
+            class="contact__options"
+            aria-hidden="true"
+          >
+            <div class="contact__options-inner">
+              <div class="social-pill-group" aria-label="Choose how to contact ROUVXI">
+                <a
+                  href="mailto:rouvxi.studio@gmail.com?subject=Reel%20enquiry%20for%20ROUVXI&body=Hi%20ROUVXI%2C%0A%0AMy%20brand%3A%20%0AProduct%3A%20%0AInstagram%20link%3A%20%0A"
+                  class="social-pill"
+                  tabindex="-1"
+                  aria-label="Contact via Mail"
+                >
+                  <svg class="social-pill__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <path d="m3 7 9 6 9-6" />
+                  </svg>
+                  <span>Mail</span>
+                </a>
+
+                <a
+                  href="https://www.instagram.com/rouvxi.studio/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-pill"
+                  tabindex="-1"
+                  aria-label="Contact via Instagram"
+                >
+                  <svg class="social-pill__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none" />
+                  </svg>
+                  <span>Insta</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       8. FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__top">
+        <a href="#hero" class="site-footer__brand" aria-label="Back to top" data-scroll-to="#hero">
+          <!-- REPLACE LOGO: /assets/logo.png -->
+          <img
+            src="./assets/logo.png"
+            alt="ROUVXI"
+            class="site-footer__logo"
+            width="512"
+            height="512"
+            loading="lazy"
+          />
+        </a>
+
+        <p class="site-footer__copy">&copy; 2026 ROUVXI</p>
+
+        <div class="social-pill-group social-pill-group--footer" aria-label="Footer contact links">
+          <a
+            href="mailto:rouvxi.studio@gmail.com?subject=Reel%20enquiry%20for%20ROUVXI&body=Hi%20ROUVXI%2C%0A%0AMy%20brand%3A%20%0AProduct%3A%20%0AInstagram%20link%3A%20%0A"
+            class="social-pill social-pill--compact"
+            aria-label="Email ROUVXI"
+          >
+            <svg class="social-pill__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" />
+            </svg>
+            <span>Mail</span>
+          </a>
+
+          <a
+            href="https://www.instagram.com/rouvxi.studio/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-pill social-pill--compact"
+            aria-label="ROUVXI on Instagram"
+          >
+            <svg class="social-pill__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none" />
+            </svg>
+            <span>Insta</span>
+          </a>
+        </div>
+      </div>
+
+      <p class="site-footer__disclaimer">
+        Feastables, MrBeast and The Man Company are trademarks of their respective owners.
+        The sample reels are independent concept work by ROUVXI, not commissioned by,
+        affiliated with or endorsed by these brands. Visuals are AI-assisted.
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       VENDOR SCRIPTS (CDN: GSAP, ScrollTrigger, Lenis)
+       ========================================================= -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"
+    defer
+  ></script>
+  <script
+    src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"
+    defer
+  ></script>
+  <script
+    src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"
+    defer
+  ></script>
+  <script src="./main.js" defer></script>
+</body>
+</html>
